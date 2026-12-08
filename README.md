@@ -10,7 +10,7 @@ Clicking the button above ☝️ will create a new repo for you that looks exact
 
 ## Prerequisites
 
-This theme is built with **Astro v7**, which requires **Node.js 22.12 or newer**. Check your version with `node -v` before installing, and make sure your host/CI uses a compatible Node version.
+This theme is built with **Astro v7**, which requires **Node.js 22.23.4 or newer**. Check your version with `node -v` before installing, and make sure your host/CI uses a compatible Node version.
 
 ## Theme Features:
 
