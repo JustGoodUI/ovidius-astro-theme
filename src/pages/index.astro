@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import FeaturedPostPreview from '../components/FeaturedPostPreview.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -7,9 +6,9 @@ import PostPreview from '../components/PostPreview.astro';
 import Subscribe from '../components/Subscribe.astro';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { sortPostsByDateDesc } from '../utils/post-utils';
+import { getPublishedPosts } from '../utils/post-utils';
 
-const posts = (await getCollection('blog')).sort(sortPostsByDateDesc);
+const posts = await getPublishedPosts();
 const featuredPosts = posts.filter(({ data }) => data.isFeatured);
 const latestPosts = posts.filter(({ data }) => !data.isFeatured).slice(0, 3);
 ---
