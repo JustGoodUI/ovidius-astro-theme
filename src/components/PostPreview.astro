@@ -4,12 +4,13 @@ import CustomImage from './CustomImage.astro';
 import FormattedDate from './FormattedDate.astro';
 
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
-const { title, publishDate, updatedDate, featureImage, excerpt, isFeatured } = post.data;
+const { title, publishDate, updatedDate, featureImage, excerpt, isFeatured, draft } = post.data;
 ---
 
 <article class="mb-12 post-card sm:mb-16">
     <header class="post-card-header">
         <div class="mb-2 text-sm tracking-wider uppercase text-slate-500">
+            {draft && <span class="mr-3 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs">Draft</span>}
             {isFeatured && (
                 <>
                     <span class="text-primary">Featured</span>

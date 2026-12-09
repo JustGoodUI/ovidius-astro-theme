@@ -4,12 +4,13 @@ import CustomImage from './CustomImage.astro';
 import FormattedDate from './FormattedDate.astro';
 
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
-const { title, publishDate, updatedDate, featureImage } = post.data;
+const { title, publishDate, updatedDate, featureImage, draft } = post.data;
 ---
 
 <article class="flex flex-col mb-12 gap-x-8 gap-y-6 sm:flex-row">
     <header class="grow">
         <div class="mb-2 text-sm tracking-wider uppercase text-slate-500">
+            {draft && <span class="mr-3 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs">Draft</span>}
             <FormattedDate date={publishDate} />
             {updatedDate && (
                 <>

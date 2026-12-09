@@ -30,7 +30,8 @@ const blog = defineCollection({
                 })
                 .optional(),
             isFeatured: z.boolean().default(false),
-            seo: seoSchema(image).optional()
+            seo: seoSchema(image).optional(),
+            draft: z.boolean().default(false)
         })
 });
 

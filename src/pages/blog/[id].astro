@@ -1,14 +1,14 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
 import CustomImage from '../../components/CustomImage.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import ReadNextPostPreview from '../../components/ReadNextPostPreview.astro';
 import Subscribe from '../../components/Subscribe.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { sortPostsByDateDesc } from '../../utils/post-utils';
+import { getPublishedPosts } from '../../utils/post-utils';
 
 export async function getStaticPaths() {
-    const posts = (await getCollection('blog')).sort(sortPostsByDateDesc);
+    const posts = await getPublishedPosts();
     const postCount = posts.length;
     return posts.map((post, index) => ({
         params: { id: post.id },
@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 }
 
 const { post, prevPost, nextPost } = Astro.props as { post: CollectionEntry<'blog'>; prevPost: CollectionEntry<'blog'>; nextPost: CollectionEntry<'blog'> };
-const { title, publishDate, updatedDate, featureImage, excerpt, isFeatured, seo } = post.data;
+const { title, publishDate, updatedDate, featureImage, excerpt, isFeatured, draft, seo } = post.data;
 const { Content } = await render(post);
 
 // Use the configured `site` to generate an absolute URL
@@ -33,6 +33,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
         <article class="mx-auto mb-12 max-w-6xl sm:mb-16">
             <header class="mx-auto mb-6 max-w-3xl sm:mb-8">
                 <div class="mb-3 text-sm tracking-wider text-slate-500 uppercase">
+                    {draft && <span class="mr-3 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs">Draft</span>}
                     {isFeatured && (
                         <>
                             <span class="text-primary">Featured</span>

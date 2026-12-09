@@ -2,6 +2,19 @@
 
 All notable changes to the "Ovidius" theme will be documented in this file.
 
+## 2.2.0
+
+- added draft posts: `draft: true` in a post's frontmatter keeps it out of production builds, while it still renders in `astro dev` with a "Draft" label
+- **now requires Node.js 22.23.4 or newer** (updated `engines.node` in `package.json`)
+- updated Astro and official integrations
+- updated Tailwind CSS, Prettier, and Fontsource dependencies
+- added an npm override for `postcss-selector-parser` to resolve an `npm audit` advisory in `@tailwindcss/typography`
+
+## 2.1.0
+
+- updated Astro and official integrations
+- updated Prettier dependencies and reformatted source files to match
+
 ## 2.0.1
 
 - simplified canonical and share URLs to use `Astro.url.pathname` with the configured `site`

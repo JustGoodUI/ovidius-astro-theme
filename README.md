@@ -10,7 +10,7 @@ Clicking the button above ☝️ will create a new repo for you that looks exact
 
 ## Prerequisites
 
-This theme is built with **Astro v7**, which requires **Node.js 22.12 or newer**. Check your version with `node -v` before installing, and make sure your host/CI uses a compatible Node version.
+This theme is built with **Astro v7**, which requires **Node.js 22.23.4 or newer**. Check your version with `node -v` before installing, and make sure your host/CI uses a compatible Node version.
 
 ## Theme Features:
 
@@ -59,6 +59,20 @@ You can update this file to customize:
 - Pagination — posts per page for blog listings
 
 Images can be referenced either as imports from `src/assets/` (for optimized Astro images) or as string paths from the `public/` directory.
+
+### Draft posts
+
+Add `draft: true` to a post's frontmatter to keep it out of production builds:
+
+```yaml
+---
+title: 'A post that is not ready yet'
+publishDate: 2026-11-10
+draft: true
+---
+```
+
+Drafts still render in `astro dev` so you can preview them, marked with a "Draft" label next to the date. They are excluded from the blog archive, homepage, RSS feed and sitemap in `astro build`.
 
 ### Images
 
